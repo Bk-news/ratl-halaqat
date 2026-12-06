@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بوابة رتّل — جمعية رتّل لتحفيظ القرآن الكريم بنجران</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#24160D">
+<link rel="preload" href="fonts/thmanyahserifdisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="pattern-tile.png" as="image">
+<style>
+@font-face{font-family:TS;font-weight:400;font-display:swap;src:url("fonts/thmanyahsans-Regular.woff2") format("woff2")}
+@font-face{font-family:TS;font-weight:700;font-display:swap;src:url("fonts/thmanyahsans-Bold.woff2") format("woff2")}
+@font-face{font-family:TD;font-weight:700;font-display:swap;src:url("fonts/thmanyahserifdisplay-Bold.woff2") format("woff2")}
+*{box-sizing:border-box}
+:root{--night:#24160D;--mud:#3A2416;--mud2:#4A2F1D;--lime:#F6F1E7;--gold:#E8C27A;--goldD:#B98A3E;--glow:#FFE7B0;--ease:cubic-bezier(.22,1,.36,1)}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 80% at 50% 0%,#3B2617 0%,var(--night) 60%);color:var(--lime);font-family:TS,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6;overflow-x:hidden;position:relative;isolation:isolate}
+.zk{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--gold);opacity:.06;-webkit-mask:url(pattern-tile.png) 0 0/140px repeat;mask:url(pattern-tile.png) 0 0/140px repeat}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+.w{max-width:1200px;margin:0 auto;padding:clamp(28px,6vw,70px) clamp(18px,4vw,40px) 50px}
+
+/* الرأس: شمسة بالشعار */
+.head{display:flex;flex-direction:column;align-items:center;text-align:center}
+.shamsa{position:relative;width:clamp(110px,16vw,150px);aspect-ratio:1;display:grid;place-items:center}
+.shamsa svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 60s linear infinite}
+.shamsa img{position:relative;width:46%;height:auto;filter:brightness(0) invert(1) sepia(.3)}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{margin:22px 0 6px;font:700 clamp(40px,6.4vw,78px)/1.1 TD,serif}
+.sub{margin:0;opacity:.75;font-size:clamp(16px,1.7vw,19px)}
+.pulse{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 16px;border-radius:999px;background:rgba(246,241,231,.06);box-shadow:inset 0 0 0 1px rgba(232,194,122,.22);font-size:14.5px}
+.pulse i{width:8px;height:8px;border-radius:50%;background:#7FD3A6;box-shadow:0 0 0 0 rgba(127,211,166,.6);animation:ping 2s infinite}
+.pulse b{color:var(--gold)}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(127,211,166,0)}100%{box-shadow:0 0 0 0 rgba(127,211,166,0)}}
+
+/* الأبواب */
+.group{margin-top:clamp(44px,7vw,80px)}
+.gt{display:flex;align-items:center;gap:14px;margin-bottom:22px;font-size:15px;opacity:.85}
+.gt::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(232,194,122,.5),transparent)}
+.gt b{font:700 22px TD,serif;color:var(--gold);opacity:1}
+.gt .lock{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 12px;border-radius:999px;background:rgba(232,194,122,.12);color:var(--gold)}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px)}
+@media (max-width:860px){.doors{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.doors{grid-template-columns:1fr}}
+.door{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(300px,34vw,400px);padding:28% 24px 24px;border-radius:999px 999px 22px 22px;background:linear-gradient(180deg,rgba(246,241,231,.04),rgba(246,241,231,.0) 55%),var(--mud);box-shadow:inset 0 0 0 1.5px rgba(232,194,122,.28),0 20px 50px rgba(0,0,0,.28);overflow:hidden;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+@media (max-width:520px){.door{min-height:260px;padding-top:30%}}
+/* زخرفة داخل القوس تظهر وتضيء عند المرور */
+.door::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--gold);opacity:.1;-webkit-mask:url(pattern-tile.png) 0 0/110px repeat;mask:url(pattern-tile.png) 0 0/110px repeat;transition:opacity .6s var(--ease)}
+/* نور يطلع من تحت الباب */
+.door::after{content:"";position:absolute;inset:auto 0 0 0;height:0;z-index:-1;background:linear-gradient(0deg,rgba(255,231,176,.42),rgba(232,194,122,.08) 70%,transparent);transition:height .7s var(--ease)}
+.door:hover,.door:focus-visible{transform:translateY(-8px);box-shadow:inset 0 0 0 1.5px var(--gold),0 30px 70px rgba(0,0,0,.4)}
+.door:hover::before,.door:focus-visible::before{opacity:.22}
+.door:hover::after,.door:focus-visible::after{height:100%}
+.ic{position:absolute;top:13%;left:50%;transform:translateX(-50%);width:clamp(62px,7vw,78px);aspect-ratio:1;display:grid;place-items:center}
+.ic::before{content:"";position:absolute;inset:0;background:var(--gold);clip-path:polygon(50% 0,63% 21%,85% 15%,79% 37%,100% 50%,79% 63%,85% 85%,63% 79%,50% 100%,37% 79%,15% 85%,21% 63%,0 50%,21% 37%,15% 15%,37% 21%);transition:transform .8s var(--ease)}
+.door:hover .ic::before{transform:rotate(45deg)}
+.ic svg{position:relative;width:42%;height:42%;color:var(--mud)}
+.door h2{margin:0;font:700 clamp(24px,2.4vw,30px)/1.25 TD,serif}
+.door p{margin:8px 0 0;font-size:15px;opacity:.78;min-height:3.2em}
+.foot-d{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(246,241,231,.12)}
+.stat{font-size:14px;opacity:.9}.stat b{color:var(--gold);font-size:17px}
+.go{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(246,241,231,.08);transition:background .4s,transform .5s var(--ease)}
+.go svg{width:18px;height:18px}
+.door:hover .go{background:var(--gold);color:var(--mud);transform:translateX(-4px)}
+.copy{position:absolute;top:34%;inset-inline-end:18px;z-index:2;height:32px;padding:0 12px;border-radius:999px;border:0;background:rgba(36,22,13,.6);color:var(--lime);font:500 12.5px TS,sans-serif;cursor:pointer;opacity:0;transition:opacity .3s}
+.door:hover .copy,.copy:focus-visible{opacity:1}
+@media (hover:none){.copy{opacity:.85}}
+footer{margin-top:60px;text-align:center;font-size:13.5px;opacity:.6}
+
+/* دخول مرتب مرة وحدة */
+@media (prefers-reduced-motion:no-preference){
+  .head>*{animation:up .9s var(--ease) both}
+  .head>*:nth-child(2){animation-delay:.08s}.head>*:nth-child(3){animation-delay:.16s}.head>*:nth-child(4){animation-delay:.24s}
+  .door{animation:rise 1s var(--ease) both;animation-delay:calc(.3s + var(--i) * .09s)}
+  @keyframes up{from{opacity:0;transform:translateY(18px)}}
+  @keyframes rise{from{opacity:0;transform:translateY(40px) scale(.97)}}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="zk" aria-hidden="true"></div>
+<div class="w">
+  <header class="head">
+    <div class="shamsa" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D394"/><stop offset=".5" stop-color="#C99848"/><stop offset="1" stop-color="#8A5F22"/></linearGradient></defs>
+        <polygon fill="none" stroke="url(#g)" stroke-width="1.4" points="50,1 61,23 85,15 77,39 99,50 77,61 85,85 61,77 50,99 39,77 15,85 23,61 1,50 23,39 15,15 39,23"/>
+        <polygon fill="none" stroke="url(#g)" stroke-width=".8" opacity=".6" points="50,9 58,28 76,22 71,41 91,50 71,59 76,78 58,72 50,91 42,72 24,78 29,59 9,50 29,41 24,22 42,28"/>
+        <circle cx="50" cy="50" r="27" fill="#3A2416" stroke="url(#g)" stroke-width="1"/></svg>
+      <span id="logo"></span>
+    </div>
+    <h1>بوابة رتّل</h1>
+    <p class="sub">كل مواقع جمعية رتّل لتحفيظ القرآن الكريم بنجران، في مكان واحد.</p>
+    <div class="pulse" id="pulse"><i></i><span>الحلقات الآن: <b id="p-done">—</b> مكفولة من <b id="p-all">—</b></span></div>
+  </header>
+
+  <section class="group" aria-labelledby="g1">
+    <div class="gt"><b id="g1">للمتبرعين والجمهور</b></div>
+    <div class="doors">
+      <a class="door" href="kafala.html" style="--i:0">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.6 3.6 5 7 5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg></span>
+        <h2>كفالة الحلقات</h2>
+        <p>كل حلقات الجمعية ونسبة كفالتها، وزر تبرع لكل حلقة.</p>
+        <div class="foot-d"><span class="stat"><b id="s-pct">—</b> نسبة الكفالة</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
+      </a>
+      <a class="door" href="map.html" style="--i:1">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+        <h2>خريطة الحلقات</h2>
+        <p>مواقع المجمعات والدور والجوامع في نجران، وطريقة التسجيل في كل وحدة.</p>
+        <div class="foot-d"><span class="stat"><b>38</b> موقعًا على الخريطة</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
+      </a>
+      <a class="door" href="companies.html" style="--i:2">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h.01M15 10h.01"/></svg></span>
+        <h2>شراكات الشركات</h2>
+        <p>عرض تفاعلي للشركات: تكتب اسمها، تختار مكانها، وتشوف شهادتها.</p>
+        <div class="foot-d"><span class="stat">المتبقي <b id="s-rem">—</b> ريال</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="g2">
+    <div class="gt"><b id="g2">لفريق الجمعية</b><span class="lock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>داخلي</span></div>
+    <div class="doors">
+      <a class="door" href="./" style="--i:3">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+        <h2>متابعة الكفالات</h2>
+        <p>التطبيق الداخلي: أرقام كل حلقة، والإشعارات، وصورة التقدم للنشر.</p>
+        <div class="foot-d"><span class="stat"><b id="s-open">—</b> حلقة تنتظر</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
+      </a>
+      <a class="door" href="report.html" style="--i:4">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <h2>التقرير الأسبوعي</h2>
+        <p>ملخص الأسبوع: الحلقات اللي وصلها دعم واللي اكتملت، وزيارات صفحة المتبرعين، وتنزيله PDF.</p>
+        <div class="foot-d"><span class="stat">يتحدث كل أسبوع</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
+      </a>
+      <a class="door" href="codes.html" style="--i:5">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h3v3"/></svg></span>
+        <h2>باركود المجمعات والدور</h2>
+        <p>بطاقة لكل مجمع ودار فيها رابط مختصر وباركود، جاهزة للطباعة بمقاس A5.</p>
+        <div class="foot-d"><span class="stat">جاهز للطباعة</span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></div>
+      </a>
+    </div>
+  </section>
+  <footer>جمعية رتّل لتحفيظ القرآن الكريم بنجران</footer>
+</div>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
+  // زر نسخ الرابط في كل باب
+  [].forEach.call(document.querySelectorAll('.door'), function (d) {
+    if (!navigator.clipboard) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'copy'; b.textContent = 'نسخ الرابط';
+    b.setAttribute('aria-label', 'نسخ رابط ' + d.querySelector('h2').textContent);
+    b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); navigator.clipboard.writeText(d.href).then(function () { b.textContent = 'انسخ ✓'; setTimeout(function () { b.textContent = 'نسخ الرابط'; }, 1600); }); };
+    d.appendChild(b);
+  });
+  fetch('brand.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (b) { if (b.logo) { var i = document.createElement('img'); i.src = b.logo; i.alt = 'شعار جمعية رتّل'; $('logo').appendChild(i); } }).catch(function () {});
+  var LIVE = 'https://script.google.com/macros/s/AKfycbyXs0jKcR9Xlt-Wd1OXl8RYFrlqQWsw3w4CeLTSZ6QTRpqnaQs7iCsRObuXrLBfdjtT/exec';
+  function show(rows) {
+    if (!rows || !rows.length) return;
+    var cost = 0, rec = 0, done = 0;
+    rows.forEach(function (h) { var c = Number(h.cost) || 0, r = Math.min(Number(h.received) || 0, c); cost += c; rec += r; if (c && r >= c) done++; });
+    $('p-done').textContent = fmt(done); $('p-all').textContent = fmt(rows.length);
+    $('s-pct').textContent = (cost ? Math.round(rec / cost * 100) : 0) + '٪';
+    $('s-rem').textContent = fmt(cost - rec); $('s-open').textContent = fmt(rows.length - done);
+  }
+  fetch('data.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { show(j.rows); }).catch(function () {});
+  fetch(LIVE + '?t=' + Date.now(), { cache: 'no-store', redirect: 'follow' }).then(function (r) { return r.json(); }).then(function (j) { if (j && Array.isArray(j.rows) && j.rows.length >= 70) show(j.rows); }).catch(function () {});
+})();
+</script>
+</body>
+</html>
